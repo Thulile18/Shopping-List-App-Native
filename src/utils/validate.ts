@@ -1,6 +1,6 @@
 import { texts } from "../constants/texts";
 
-export function validateItem(name, quantity) {
+export function validateItem(name: string, quantity: string): string {
   if (name.trim() === "") {
     return texts.errorEmptyName;
   }
