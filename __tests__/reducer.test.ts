@@ -1,12 +1,15 @@
 import shoppingReducer from "../src/redux/reducer";
 import { addItem, editItem, deleteItem, toggleItem, setItems } from "../src/redux/actions";
+import { Item } from "../src/types/items";
 
-const milk = { id: "1", name: "Milk", quantity: 1, purchased: false };
-const bread = { id: "2", name: "Bread", quantity: 2, purchased: false };
+const milk: Item = { id: "1", name: "Milk", quantity: 1, purchased: false };
+const bread: Item = { id: "2", name: "Bread", quantity: 2, purchased: false };
 
 describe("shoppingReducer", () => {
   test("returns the initial state", () => {
-    expect(shoppingReducer(undefined, { type: "UNKNOWN" })).toEqual({ items: [] });
+    // @ts-expect-error: testing an action type the reducer does not know
+    const state = shoppingReducer(undefined, { type: "UNKNOWN" });
+    expect(state).toEqual({ items: [] });
   });
 
   test("adds an item", () => {
