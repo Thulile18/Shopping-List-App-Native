@@ -1,0 +1,32 @@
+export const texts = {
+  appTitle: "Shopping List",
+  subtitle: "Plan it. Tick it. Done.",
+  progressOf: "of",
+  progressEnd: "items bought",
+  formHeading: "Add a new item",
+  namePlaceholder: "Item name",
+  quantityPlaceholder: "Qty",
+  quantityLabel: "Quantity:",
+  addButton: "+ Add Item",
+  editButton: "Edit",
+  saveButton: "Save",
+  cancelButton: "Cancel",
+  deleteButton: "Delete",
+  emptyIcon: "🛒",
+  emptyList: "Your shopping list is empty.",
+  emptyHint: "Add your first item above.",
+
+  messageAdded: "Item added.",
+  messageEdited: "Item updated.",
+  messageDeleted: "Item deleted.",
+
+  errorEmptyName: "Please type an item name.",
+  errorBadQuantity: "Quantity must be a whole number of 1 or more.",
+  errorLoading: "Could not load your saved list.",
+  errorSaving: "Could not save your list.",
+
+  labelName: "Item name input",
+  labelQuantity: "Item quantity input",
+  labelAdd: "Add item to the list",
+  labelCheckbox: "Mark as purchased",
+};
