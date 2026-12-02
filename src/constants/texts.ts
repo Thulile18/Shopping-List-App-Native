@@ -1,19 +1,25 @@
 export const texts = {
   appTitle: "Shopping List",
   subtitle: "Plan it. Tick it. Done.",
-  progressOf: "of",
-  progressEnd: "items bought",
+
+  statsTotal: "Total",
+  statsBought: "Bought",
+  statsLeft: "To buy",
+  percentDone: "% done",
+
+  listHeading: "Your items",
   formHeading: "Add a new item",
-  namePlaceholder: "Item name",
-  quantityPlaceholder: "Qty",
-  quantityLabel: "Quantity:",
-  addButton: "+ Add Item",
-  editButton: "Edit",
+  fieldItem: "Item",
+  fieldQuantity: "Qty",
+  namePlaceholder: "e.g. Milk",
+  quantityPlaceholder: "1",
+  quantityPrefix: "x",
+
+  addButton: "Add Item",
   saveButton: "Save",
   cancelButton: "Cancel",
-  deleteButton: "Delete",
-  emptyIcon: "🛒",
-  emptyList: "Your shopping list is empty.",
+
+  emptyList: "Your shopping list is empty",
   emptyHint: "Add your first item above.",
 
   messageAdded: "Item added.",
@@ -28,5 +34,7 @@ export const texts = {
   labelName: "Item name input",
   labelQuantity: "Item quantity input",
   labelAdd: "Add item to the list",
+  labelEdit: "Edit item",
+  labelDelete: "Delete item",
   labelCheckbox: "Mark as purchased",
 };
