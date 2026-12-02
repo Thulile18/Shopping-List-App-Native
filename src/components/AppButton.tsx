@@ -1,16 +1,19 @@
 import React from "react";
 import { Text, TouchableOpacity, StyleSheet, StyleProp, ViewStyle } from "react-native";
-import { colors, sizes } from "../constants/theme";
+import { Ionicons } from "@expo/vector-icons";
+import { colors, sizes, spacing, fontWeights } from "../constants/theme";
+import { IconName } from "../types/icon";
 
 type Props = {
   title: string;
   onPress: () => void;
   type?: "primary" | "danger" | "grey";
   label?: string;
+  icon?: IconName;
   style?: StyleProp<ViewStyle>;
 };
 
-function AppButton({ title, onPress, type, label, style }: Props) {
+function AppButton({ title, onPress, type, label, icon, style }: Props) {
   let backgroundColor = colors.primary;
   if (type === "danger") {
     backgroundColor = colors.danger;
@@ -26,6 +29,7 @@ function AppButton({ title, onPress, type, label, style }: Props) {
       accessibilityRole="button"
       accessibilityLabel={label || title}
     >
+      {icon && <Ionicons name={icon} size={sizes.icon} color={colors.white} />}
       <Text style={styles.text}>{title}</Text>
     </TouchableOpacity>
   );
@@ -33,16 +37,19 @@ function AppButton({ title, onPress, type, label, style }: Props) {
 
 const styles = StyleSheet.create({
   button: {
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: sizes.buttonRadius,
+    flexDirection: "row",
+    justifyContent: "center",
     alignItems: "center",
-    marginLeft: 8,
+    paddingVertical: spacing.medium,
+    paddingHorizontal: spacing.large,
+    borderRadius: sizes.buttonRadius,
+    marginLeft: spacing.small,
   },
   text: {
     color: colors.white,
     fontSize: sizes.fontText,
-    fontWeight: "bold",
+    fontWeight: fontWeights.bold,
+    marginLeft: spacing.small,
   },
 });
 
