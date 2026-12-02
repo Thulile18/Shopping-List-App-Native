@@ -1,0 +1,48 @@
+# SDLC Document: Shopping List App
+
+## 1. Planning
+- Goal: a React Native shopping list app using Redux and local persistence.
+- Tools: Expo, Redux, AsyncStorage, Jest.
+- Phases: Planning, Requirements, Design, Implementation, Testing, Deployment, Maintenance.
+
+## 2. Requirements
+User stories:
+- As a shopper, I can add an item with a name and quantity.
+- As a shopper, I can edit an item's name or quantity.
+- As a shopper, I can delete an item.
+- As a shopper, I can tick an item as purchased.
+- As a shopper, I see a message when I add, edit or delete.
+- As a shopper, I see an error if I enter bad data.
+- As a shopper, my list is still there when I reopen the app.
+- As a shopper using a screen reader, every control has a label.
+
+## 3. Design
+- Layout: header (title and progress), message area, add form card, list of item cards.
+- CRAP principles: Contrast, Repetition, Alignment, Proximity.
+- State: one Redux store with { items: [] }.
+- Item shape: { id, name, quantity, purchased }.
+- Folders: constants, redux, utils, components, screens, __tests__.
+
+## 4. Implementation
+Built in small steps, one commit per step (see git history).
+
+## 5. Testing
+Automated: Jest tests for actions, reducer and store (npm test).
+Manual checklist:
+- [ ] Add an item
+- [ ] Add with an empty name shows an error
+- [ ] Add with quantity 0 shows an error
+- [ ] Edit name and quantity
+- [ ] Cancel an edit
+- [ ] Tick and untick an item
+- [ ] Delete an item
+- [ ] Close and reopen: the list is still there
+- [ ] Messages disappear after a few seconds
+
+## 6. Deployment
+- Preview: Expo Go on a phone.
+- Release: tag v1.0.0 on GitHub after all tests pass.
+
+## 7. Maintenance
+- Bugs are logged as GitHub issues and fixed on a branch.
+- Ideas for later: categories, clear all purchased, dark mode.
