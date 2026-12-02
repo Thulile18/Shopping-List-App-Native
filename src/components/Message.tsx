@@ -1,8 +1,14 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { colors, sizes } from "../constants/theme";
+import { MessageType } from "../types/items";
 
-function Message({ text, type }) {
+type Props = {
+  text: string;
+  type: MessageType;
+};
+
+function Message({ text, type }: Props) {
   if (text === "") {
     return null;
   }

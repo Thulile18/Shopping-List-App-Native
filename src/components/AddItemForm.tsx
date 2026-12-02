@@ -5,7 +5,11 @@ import { texts } from "../constants/texts";
 import { DEFAULT_QUANTITY } from "../constants/config";
 import AppButton from "./AppButton";
 
-function AddItemForm({ onAdd }) {
+type Props = {
+  onAdd: (name: string, quantity: string) => boolean;
+};
+
+function AddItemForm({ onAdd }: Props) {
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState(DEFAULT_QUANTITY);
 

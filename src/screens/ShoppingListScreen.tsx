@@ -8,20 +8,26 @@ import { saveShoppingList, loadShoppingList } from "../utils/storage";
 import { colors, sizes } from "../constants/theme";
 import { texts } from "../constants/texts";
 import { MESSAGE_DURATION } from "../constants/config";
+import { Item, ShoppingState, MessageType } from "../types/items";
 
 import AddItemForm from "../components/AddItemForm";
 import ShoppingItem from "../components/ShoppingItem";
 import Message from "../components/Message";
 
+type MessageState = {
+  text: string;
+  type: MessageType;
+};
+
 function ShoppingListScreen() {
-  const items = useSelector((state) => state.items);
+  const items = useSelector((state: ShoppingState) => state.items);
   const dispatch = useDispatch();
 
   const [isLoaded, setIsLoaded] = useState(false);
-  const [message, setMessage] = useState({ text: "", type: "success" });
+  const [message, setMessage] = useState<MessageState>({ text: "", type: "success" });
 
   const totalCount = items.length;
-  const boughtCount = items.filter((item) => item.purchased).length;
+  const boughtCount = items.filter((item: Item) => item.purchased).length;
   let percent = 0;
   if (totalCount > 0) {
     percent = (boughtCount / totalCount) * 100;
@@ -55,14 +61,14 @@ function ShoppingListScreen() {
     }
   }, [items, isLoaded]);
 
-  function showMessage(text, type) {
+  function showMessage(text: string, type: MessageType) {
     setMessage({ text: text, type: type });
     setTimeout(function () {
       setMessage({ text: "", type: "success" });
     }, MESSAGE_DURATION);
   }
 
-  function handleAdd(name, quantity) {
+  function handleAdd(name: string, quantity: string): boolean {
     const error = validateItem(name, quantity);
     if (error !== "") {
       showMessage(error, "error");
@@ -73,7 +79,7 @@ function ShoppingListScreen() {
     return true;
   }
 
-  function handleSave(id, name, quantity) {
+  function handleSave(id: string, name: string, quantity: string): boolean {
     const error = validateItem(name, quantity);
     if (error !== "") {
       showMessage(error, "error");
@@ -84,12 +90,12 @@ function ShoppingListScreen() {
     return true;
   }
 
-  function handleDelete(id) {
+  function handleDelete(id: string) {
     dispatch(deleteItem(id));
     showMessage(texts.messageDeleted, "success");
   }
 
-  function handleToggle(id) {
+  function handleToggle(id: string) {
     dispatch(toggleItem(id));
   }
 
@@ -105,7 +111,7 @@ function ShoppingListScreen() {
           {boughtCount} {texts.progressOf} {totalCount} {texts.progressEnd}
         </Text>
         <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: percent + "%" }]} />
+          <View style={[styles.progressFill, { width: `${percent}%` }]} />
         </View>
       </View>
 
@@ -114,7 +120,7 @@ function ShoppingListScreen() {
 
         <FlatList
           data={items}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item: Item) => item.id}
           ListHeaderComponent={<AddItemForm onAdd={handleAdd} />}
           renderItem={({ item }) => (
             <ShoppingItem

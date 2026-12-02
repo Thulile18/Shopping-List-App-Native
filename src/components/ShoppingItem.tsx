@@ -2,9 +2,17 @@ import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 import { colors, sizes, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
+import { Item } from "../types/items";
 import AppButton from "./AppButton";
 
-function ShoppingItem({ item, onToggle, onSave, onDelete }) {
+type Props = {
+  item: Item;
+  onToggle: (id: string) => void;
+  onSave: (id: string, name: string, quantity: string) => boolean;
+  onDelete: (id: string) => void;
+};
+
+function ShoppingItem({ item, onToggle, onSave, onDelete }: Props) {
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(item.name);
   const [editQuantity, setEditQuantity] = useState(String(item.quantity));

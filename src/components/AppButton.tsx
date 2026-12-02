@@ -1,8 +1,16 @@
 import React from "react";
-import { Text, TouchableOpacity, StyleSheet } from "react-native";
+import { Text, TouchableOpacity, StyleSheet, StyleProp, ViewStyle } from "react-native";
 import { colors, sizes } from "../constants/theme";
 
-function AppButton({ title, onPress, type, label, style }) {
+type Props = {
+  title: string;
+  onPress: () => void;
+  type?: "primary" | "danger" | "grey";
+  label?: string;
+  style?: StyleProp<ViewStyle>;
+};
+
+function AppButton({ title, onPress, type, label, style }: Props) {
   let backgroundColor = colors.primary;
   if (type === "danger") {
     backgroundColor = colors.danger;
