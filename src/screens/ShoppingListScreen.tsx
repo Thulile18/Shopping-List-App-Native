@@ -1,17 +1,29 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, FlatList, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+} from "react-native";
 import { useSelector, useDispatch } from "react-redux";
+import { LinearGradient } from "expo-linear-gradient";
+import { Ionicons } from "@expo/vector-icons";
 
 import { addItem, editItem, deleteItem, toggleItem, setItems } from "../redux/actions";
 import { validateItem } from "../utils/validate";
 import { saveShoppingList, loadShoppingList } from "../utils/storage";
-import { colors, sizes } from "../constants/theme";
+import { colors, sizes, spacing, fontWeights, headerGradient } from "../constants/theme";
 import { texts } from "../constants/texts";
+import { icons } from "../constants/icons";
 import { MESSAGE_DURATION } from "../constants/config";
 import { Item, ShoppingState, MessageType } from "../types/items";
 
 import AddItemForm from "../components/AddItemForm";
 import ShoppingItem from "../components/ShoppingItem";
+import StatsCard from "../components/StatsCard";
+import EmptyState from "../components/EmptyState";
 import Message from "../components/Message";
 
 type MessageState = {
@@ -28,10 +40,6 @@ function ShoppingListScreen() {
 
   const totalCount = items.length;
   const boughtCount = items.filter((item: Item) => item.purchased).length;
-  let percent = 0;
-  if (totalCount > 0) {
-    percent = (boughtCount / totalCount) * 100;
-  }
 
   // Load saved list when the app opens
   useEffect(() => {
@@ -100,46 +108,62 @@ function ShoppingListScreen() {
   }
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title} accessibilityRole="header">
-          {texts.appTitle}
-        </Text>
-        <Text style={styles.subtitle}>{texts.subtitle}</Text>
-
-        <Text style={styles.progressText}>
-          {boughtCount} {texts.progressOf} {totalCount} {texts.progressEnd}
-        </Text>
-        <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, { width: `${percent}%` }]} />
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
+      <LinearGradient
+        colors={headerGradient.colors}
+        start={headerGradient.start}
+        end={headerGradient.end}
+        style={styles.header}
+      >
+        <View style={styles.headerRow}>
+          <View>
+            <Text style={styles.title} accessibilityRole="header">
+              {texts.appTitle}
+            </Text>
+            <Text style={styles.subtitle}>{texts.subtitle}</Text>
+          </View>
+          <View style={styles.headerBadge}>
+            <Ionicons name={icons.cart} size={sizes.headerIcon} color={colors.white} />
+          </View>
         </View>
+      </LinearGradient>
+
+      <View style={styles.statsWrapper}>
+        <StatsCard total={totalCount} bought={boughtCount} />
       </View>
 
-      <View style={styles.content}>
-        <Message text={message.text} type={message.type} />
+      <Message text={message.text} type={message.type} />
 
-        <FlatList
-          data={items}
-          keyExtractor={(item: Item) => item.id}
-          ListHeaderComponent={<AddItemForm onAdd={handleAdd} />}
-          renderItem={({ item }) => (
-            <ShoppingItem
-              item={item}
-              onToggle={handleToggle}
-              onSave={handleSave}
-              onDelete={handleDelete}
-            />
-          )}
-          ListEmptyComponent={
-            <View style={styles.emptyBox}>
-              <Text style={styles.emptyIcon}>{texts.emptyIcon}</Text>
-              <Text style={styles.emptyTitle}>{texts.emptyList}</Text>
-              <Text style={styles.emptyHint}>{texts.emptyHint}</Text>
+      <FlatList
+        data={items}
+        keyExtractor={(item: Item) => item.id}
+        contentContainerStyle={styles.listContent}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={
+          <View>
+            <AddItemForm onAdd={handleAdd} />
+            <View style={styles.listHeadingRow}>
+              <Text style={styles.listHeading}>{texts.listHeading}</Text>
+              <View style={styles.countBadge}>
+                <Text style={styles.countText}>{totalCount}</Text>
+              </View>
             </View>
-          }
-        />
-      </View>
-    </View>
+          </View>
+        }
+        renderItem={({ item }) => (
+          <ShoppingItem
+            item={item}
+            onToggle={handleToggle}
+            onSave={handleSave}
+            onDelete={handleDelete}
+          />
+        )}
+        ListEmptyComponent={<EmptyState />}
+      />
+    </KeyboardAvoidingView>
   );
 }
 
@@ -149,60 +173,67 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   header: {
-    backgroundColor: colors.header,
-    paddingTop: 60,
-    paddingBottom: 24,
-    paddingHorizontal: sizes.padding,
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28,
+    paddingTop: sizes.headerTop,
+    paddingBottom: sizes.headerBottom,
+    paddingHorizontal: spacing.large,
+    borderBottomLeftRadius: sizes.headerRadius,
+    borderBottomRightRadius: sizes.headerRadius,
+  },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   title: {
     fontSize: sizes.fontTitle,
-    fontWeight: "bold",
+    fontWeight: fontWeights.bold,
     color: colors.white,
   },
   subtitle: {
     fontSize: sizes.fontText,
-    color: colors.progressTrack,
-    marginBottom: sizes.padding,
+    color: colors.headerSubtitle,
+    marginTop: spacing.small,
   },
-  progressText: {
-    fontSize: sizes.fontSmall,
-    color: colors.white,
-    marginBottom: 6,
-  },
-  progressTrack: {
-    height: sizes.progressHeight,
-    backgroundColor: colors.progressTrack,
-    borderRadius: sizes.progressHeight,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: sizes.progressHeight,
-    backgroundColor: colors.accent,
-    borderRadius: sizes.progressHeight,
-  },
-  content: {
-    flex: 1,
-    padding: sizes.padding,
-  },
-  emptyBox: {
+  headerBadge: {
+    width: sizes.headerBadge,
+    height: sizes.headerBadge,
+    borderRadius: sizes.headerBadge / 2,
+    backgroundColor: colors.headerBadge,
+    justifyContent: "center",
     alignItems: "center",
-    marginTop: 30,
   },
-  emptyIcon: {
-    fontSize: 48,
+  statsWrapper: {
+    marginTop: -sizes.statsOverlap,
+    paddingHorizontal: spacing.large,
   },
-  emptyTitle: {
-    fontSize: sizes.fontName,
-    fontWeight: "bold",
+  listContent: {
+    padding: spacing.large,
+    paddingBottom: spacing.huge,
+  },
+  listHeadingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: spacing.medium,
+  },
+  listHeading: {
+    fontSize: sizes.fontHeading,
+    fontWeight: fontWeights.bold,
     color: colors.text,
-    marginTop: 8,
   },
-  emptyHint: {
-    fontSize: sizes.fontText,
-    color: colors.muted,
-    marginTop: 4,
+  countBadge: {
+    minWidth: sizes.countBadge,
+    height: sizes.countBadge,
+    borderRadius: sizes.countBadge / 2,
+    backgroundColor: colors.primary,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: spacing.small,
+    paddingHorizontal: spacing.small,
+  },
+  countText: {
+    fontSize: sizes.fontSmall,
+    fontWeight: fontWeights.bold,
+    color: colors.white,
   },
 });
 
