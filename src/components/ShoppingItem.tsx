@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   pill: {
     alignSelf: "flex-start",
     borderRadius: sizes.pillRadius,
-    paddingVertical: 2,
+    paddingVertical: spacing.tiny,
     paddingHorizontal: spacing.medium,
     marginTop: spacing.small,
   },

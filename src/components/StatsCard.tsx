@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   statLabel: {
     fontSize: sizes.fontSmall,
     color: colors.muted,
-    marginTop: 2,
+    marginTop: spacing.tiny,
   },
   divider: {
     width: sizes.dividerWidth,
