@@ -37,4 +37,6 @@ export const texts = {
   labelEdit: "Edit item",
   labelDelete: "Delete item",
   labelCheckbox: "Mark as purchased",
+  labelIncrease: "Increase quantity",
+  labelDecrease: "Decrease quantity",
 };

@@ -1,7 +1,9 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
+import { icons } from "../constants/icons";
 
 type Props = {
   total: number;
@@ -20,6 +22,7 @@ function StatsCard({ total, bought }: Props) {
     <View style={styles.card}>
       <View style={styles.statsRow}>
         <View style={styles.statBox}>
+          <Ionicons name={icons.total} size={sizes.statIcon} color={colors.primaryDark} />
           <Text style={styles.statNumber}>{total}</Text>
           <Text style={styles.statLabel}>{texts.statsTotal}</Text>
         </View>
@@ -27,14 +30,16 @@ function StatsCard({ total, bought }: Props) {
         <View style={styles.divider} />
 
         <View style={styles.statBox}>
-          <Text style={[styles.statNumber, styles.boughtNumber]}>{bought}</Text>
+          <Ionicons name={icons.bought} size={sizes.statIcon} color={colors.primary} />
+          <Text style={styles.statNumber}>{bought}</Text>
           <Text style={styles.statLabel}>{texts.statsBought}</Text>
         </View>
 
         <View style={styles.divider} />
 
         <View style={styles.statBox}>
-          <Text style={[styles.statNumber, styles.leftNumber]}>{left}</Text>
+          <Ionicons name={icons.left} size={sizes.statIcon} color={colors.accentDark} />
+          <Text style={styles.statNumber}>{left}</Text>
           <Text style={styles.statLabel}>{texts.statsLeft}</Text>
         </View>
       </View>
@@ -52,8 +57,10 @@ function StatsCard({ total, bought }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.cardGlass,
     borderRadius: sizes.radius,
+    borderWidth: sizes.borderWidth,
+    borderColor: colors.white,
     padding: spacing.large,
     ...cardShadow,
   },
@@ -70,17 +77,11 @@ const styles = StyleSheet.create({
     fontSize: sizes.fontStat,
     fontWeight: fontWeights.bold,
     color: colors.text,
-  },
-  boughtNumber: {
-    color: colors.primary,
-  },
-  leftNumber: {
-    color: colors.accentDark,
+    marginTop: spacing.tiny,
   },
   statLabel: {
     fontSize: sizes.fontSmall,
     color: colors.muted,
-    marginTop: spacing.tiny,
   },
   divider: {
     width: sizes.dividerWidth,
@@ -100,7 +101,8 @@ const styles = StyleSheet.create({
   },
   progressText: {
     fontSize: sizes.fontSmall,
-    color: colors.muted,
+    fontWeight: fontWeights.medium,
+    color: colors.text,
     marginTop: spacing.small,
     textAlign: "right",
   },
