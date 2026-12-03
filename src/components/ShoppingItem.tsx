@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TextInput, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
-import { Item } from "../types/items";
+import { Item } from "../types/item";
+import { getItemIcon } from "../utils/itemIcon";
 import AppButton from "./AppButton";
 import IconButton from "./IconButton";
 
@@ -35,7 +36,7 @@ function ShoppingItem({ item, onToggle, onSave, onDelete }: Props) {
 
   if (isEditing) {
     return (
-      <View style={[styles.editCard]}>
+      <View style={styles.editCard}>
         <View style={styles.inputRow}>
           <View style={styles.nameColumn}>
             <Text style={styles.fieldLabel}>{texts.fieldItem}</Text>
@@ -66,17 +67,21 @@ function ShoppingItem({ item, onToggle, onSave, onDelete }: Props) {
     );
   }
 
+  // Colors and icon for the tick button change when the item is bought
+  let tickIcon = icons.done;
+  let tickColor = colors.primary;
+  let tickBackground = colors.primaryLight;
+  if (item.purchased) {
+    tickIcon = icons.success;
+    tickColor = colors.white;
+    tickBackground = colors.primary;
+  }
+
   return (
     <View style={[styles.card, item.purchased ? styles.cardPurchased : styles.cardPending]}>
-      <TouchableOpacity
-        style={[styles.checkbox, item.purchased && styles.checkboxChecked]}
-        onPress={() => onToggle(item.id)}
-        accessibilityRole="checkbox"
-        accessibilityLabel={texts.labelCheckbox + ": " + item.name}
-        accessibilityState={{ checked: item.purchased }}
-      >
-        {item.purchased && <Ionicons name={icons.tick} size={sizes.icon} color={colors.white} />}
-      </TouchableOpacity>
+      <View style={styles.avatar}>
+        <Ionicons name={getItemIcon(item.name)} size={sizes.avatarIcon} color={colors.primaryDark} />
+      </View>
 
       <View style={styles.textBox}>
         <Text style={[styles.itemName, item.purchased && styles.itemNamePurchased]}>
@@ -92,9 +97,18 @@ function ShoppingItem({ item, onToggle, onSave, onDelete }: Props) {
 
       <View style={styles.actions}>
         <IconButton
+          icon={tickIcon}
+          label={texts.labelCheckbox + ": " + item.name}
+          color={tickColor}
+          backgroundColor={tickBackground}
+          role="checkbox"
+          checked={item.purchased}
+          onPress={() => onToggle(item.id)}
+        />
+        <IconButton
           icon={icons.edit}
           label={texts.labelEdit + ": " + item.name}
-          color={colors.primary}
+          color={colors.primaryDark}
           backgroundColor={colors.primaryLight}
           onPress={() => setIsEditing(true)}
         />
@@ -114,9 +128,9 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.card,
+    backgroundColor: colors.cardGlass,
     borderRadius: sizes.radius,
-    padding: spacing.large,
+    padding: spacing.medium,
     marginBottom: spacing.medium,
     borderLeftWidth: sizes.accentStripe,
     ...cardShadow,
@@ -126,21 +140,15 @@ const styles = StyleSheet.create({
   },
   cardPurchased: {
     borderLeftColor: colors.primary,
-    backgroundColor: colors.primaryLight,
   },
-  checkbox: {
-    width: sizes.checkbox,
-    height: sizes.checkbox,
-    borderRadius: sizes.checkbox / 2,
-    borderWidth: sizes.checkboxBorder,
-    borderColor: colors.primary,
-    backgroundColor: colors.card,
+  avatar: {
+    width: sizes.avatar,
+    height: sizes.avatar,
+    borderRadius: sizes.avatar / 2,
+    backgroundColor: colors.primaryLight,
     justifyContent: "center",
     alignItems: "center",
     marginRight: spacing.medium,
-  },
-  checkboxChecked: {
-    backgroundColor: colors.primary,
   },
   textBox: {
     flex: 1,
@@ -165,7 +173,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accentLight,
   },
   pillPurchased: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.primaryLight,
   },
   pillText: {
     fontSize: sizes.fontSmall,
@@ -182,7 +190,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   editCard: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.cardGlass,
     borderRadius: sizes.radius,
     padding: spacing.large,
     marginBottom: spacing.medium,
