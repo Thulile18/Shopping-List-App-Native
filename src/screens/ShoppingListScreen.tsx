@@ -18,7 +18,7 @@ import { colors, sizes, spacing, fontWeights, headerGradient } from "../constant
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
 import { MESSAGE_DURATION } from "../constants/config";
-import { Item, ShoppingState, MessageType } from "../types/items";
+import { Item, ShoppingState, MessageType } from "../types/item";
 
 import AddItemForm from "../components/AddItemForm";
 import ShoppingItem from "../components/ShoppingItem";
@@ -112,23 +112,36 @@ function ShoppingListScreen() {
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
+      {/* Green hills at the bottom (drawn first so the list sits on top) */}
+      <View style={styles.footerLight} pointerEvents="none" />
+      <View style={styles.footerDark} pointerEvents="none" />
+
       <LinearGradient
         colors={headerGradient.colors}
         start={headerGradient.start}
         end={headerGradient.end}
         style={styles.header}
       >
+        <View style={styles.decorLarge} />
+        <View style={styles.decorSmall} />
+        <Ionicons
+          name={icons.cart}
+          size={sizes.bigCartIcon}
+          color={colors.headerCircle}
+          style={styles.bigCart}
+        />
+
         <View style={styles.headerRow}>
-          <View>
-            <Text style={styles.title} accessibilityRole="header">
-              {texts.appTitle}
-            </Text>
-            <Text style={styles.subtitle}>{texts.subtitle}</Text>
+          <View style={styles.logo}>
+            <Ionicons name={icons.cart} size={sizes.logoIcon} color={colors.white} />
           </View>
-          <View style={styles.headerBadge}>
-            <Ionicons name={icons.cart} size={sizes.headerIcon} color={colors.white} />
-          </View>
+          <Text style={styles.title} accessibilityRole="header">
+            {texts.appTitle}
+          </Text>
         </View>
+
+        <Text style={styles.subtitle}>{texts.subtitle}</Text>
+        <View style={styles.accentLine} />
       </LinearGradient>
 
       <View style={styles.statsWrapper}>
@@ -146,6 +159,7 @@ function ShoppingListScreen() {
           <View>
             <AddItemForm onAdd={handleAdd} />
             <View style={styles.listHeadingRow}>
+              <Ionicons name={icons.list} size={sizes.icon} color={colors.text} />
               <Text style={styles.listHeading}>{texts.listHeading}</Text>
               <View style={styles.countBadge}>
                 <Text style={styles.countText}>{totalCount}</Text>
@@ -171,6 +185,27 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+    overflow: "hidden",
+  },
+  footerLight: {
+    position: "absolute",
+    alignSelf: "center",
+    bottom: -(sizes.footerWidth - sizes.footerHeight),
+    width: sizes.footerWidth,
+    height: sizes.footerWidth,
+    borderRadius: sizes.footerWidth / 2,
+    backgroundColor: colors.footerLight,
+    transform: [{ translateX: sizes.footerOffset }],
+  },
+  footerDark: {
+    position: "absolute",
+    alignSelf: "center",
+    bottom: -(sizes.footerWidth - sizes.footerHeight + spacing.xLarge),
+    width: sizes.footerWidth,
+    height: sizes.footerWidth,
+    borderRadius: sizes.footerWidth / 2,
+    backgroundColor: colors.footerDark,
+    transform: [{ translateX: -sizes.footerOffset }],
   },
   header: {
     paddingTop: sizes.headerTop,
@@ -178,13 +213,48 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.large,
     borderBottomLeftRadius: sizes.headerRadius,
     borderBottomRightRadius: sizes.headerRadius,
+    overflow: "hidden",
+  },
+  decorLarge: {
+    position: "absolute",
+    top: -sizes.decorLarge / 3,
+    right: -sizes.decorLarge / 4,
+    width: sizes.decorLarge,
+    height: sizes.decorLarge,
+    borderRadius: sizes.decorLarge / 2,
+    backgroundColor: colors.headerCircle,
+  },
+  decorSmall: {
+    position: "absolute",
+    bottom: -sizes.decorSmall / 3,
+    left: -sizes.decorSmall / 3,
+    width: sizes.decorSmall,
+    height: sizes.decorSmall,
+    borderRadius: sizes.decorSmall / 2,
+    backgroundColor: colors.headerCircle,
+  },
+  bigCart: {
+    position: "absolute",
+    right: spacing.large,
+    bottom: spacing.large,
   },
   headerRow: {
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
   },
+  logo: {
+    width: sizes.logoBox,
+    height: sizes.logoBox,
+    borderRadius: sizes.logoRadius,
+    backgroundColor: colors.logoBackground,
+    borderWidth: sizes.logoBorder,
+    borderColor: colors.logoBorder,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: spacing.medium,
+  },
   title: {
+    flex: 1,
     fontSize: sizes.fontTitle,
     fontWeight: fontWeights.bold,
     color: colors.white,
@@ -192,15 +262,14 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: sizes.fontText,
     color: colors.headerSubtitle,
-    marginTop: spacing.small,
+    marginTop: spacing.large,
   },
-  headerBadge: {
-    width: sizes.headerBadge,
-    height: sizes.headerBadge,
-    borderRadius: sizes.headerBadge / 2,
-    backgroundColor: colors.headerBadge,
-    justifyContent: "center",
-    alignItems: "center",
+  accentLine: {
+    width: sizes.accentLineWidth,
+    height: sizes.accentLineHeight,
+    borderRadius: sizes.accentLineHeight / 2,
+    backgroundColor: colors.accent,
+    marginTop: spacing.small,
   },
   statsWrapper: {
     marginTop: -sizes.statsOverlap,
@@ -219,12 +288,13 @@ const styles = StyleSheet.create({
     fontSize: sizes.fontHeading,
     fontWeight: fontWeights.bold,
     color: colors.text,
+    marginLeft: spacing.small,
   },
   countBadge: {
     minWidth: sizes.countBadge,
     height: sizes.countBadge,
     borderRadius: sizes.countBadge / 2,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryDark,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: spacing.small,
