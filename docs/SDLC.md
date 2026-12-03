@@ -18,7 +18,6 @@ User stories:
 
 ## 3. Design
 - Layout: header (title and progress), message area, add form card, list of item cards.
-- CRAP principles: Contrast, Repetition, Alignment, Proximity.
 - State: one Redux store with { items: [] }.
 - Item shape: { id, name, quantity, purchased }.
 - Folders: constants, redux, utils, components, screens, __tests__.
