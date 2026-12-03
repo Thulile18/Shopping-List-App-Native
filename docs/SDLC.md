@@ -29,15 +29,15 @@ Built in small steps, one commit per step (see git history).
 ## 5. Testing
 Automated: Jest tests for actions, reducer and store (npm test).
 Manual checklist:
-- [ ] Add an item
-- [ ] Add with an empty name shows an error
-- [ ] Add with quantity 0 shows an error
-- [ ] Edit name and quantity
-- [ ] Cancel an edit
-- [ ] Tick and untick an item
-- [ ] Delete an item
-- [ ] Close and reopen: the list is still there
-- [ ] Messages disappear after a few seconds
+- [X] Add an item
+- [X] Add with an empty name shows an error
+- [X] Add with quantity 0 shows an error
+- [X] Edit name and quantity
+- [X] Cancel an edit
+- [X] Tick and untick an item
+- [X] Delete an item
+- [X] Close and reopen: the list is still there
+- [X] Messages disappear after a few seconds
 
 ## 6. Deployment
 - Preview: Expo Go on a phone.
