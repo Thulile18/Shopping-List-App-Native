@@ -4,7 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
-import { Item } from "../types/items";
+import { Item } from "../types/item";
 import { getItemIcon } from "../utils/itemIcon";
 import AppButton from "./AppButton";
 import IconButton from "./IconButton";

@@ -18,7 +18,7 @@ import { colors, sizes, spacing, fontWeights, headerGradient } from "../constant
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
 import { MESSAGE_DURATION } from "../constants/config";
-import { Item, ShoppingState, MessageType } from "../types/items";
+import { Item, ShoppingState, MessageType } from "../types/item";
 
 import AddItemForm from "../components/AddItemForm";
 import ShoppingItem from "../components/ShoppingItem";
