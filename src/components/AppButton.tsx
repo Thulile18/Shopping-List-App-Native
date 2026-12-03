@@ -1,7 +1,8 @@
 import React from "react";
 import { Text, TouchableOpacity, StyleSheet, StyleProp, ViewStyle } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { colors, sizes, spacing, fontWeights } from "../constants/theme";
+import { colors, sizes, spacing, fontWeights, buttonGradients, buttonDirection } from "../constants/theme";
 import { IconName } from "../types/icon";
 
 type Props = {
@@ -14,28 +15,38 @@ type Props = {
 };
 
 function AppButton({ title, onPress, type, label, icon, style }: Props) {
-  let backgroundColor = colors.primary;
+  let gradient = buttonGradients.primary;
   if (type === "danger") {
-    backgroundColor = colors.danger;
+    gradient = buttonGradients.danger;
   }
   if (type === "grey") {
-    backgroundColor = colors.muted;
+    gradient = buttonGradients.grey;
   }
 
   return (
     <TouchableOpacity
-      style={[styles.button, { backgroundColor: backgroundColor }, style]}
+      style={[styles.touch, style]}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label || title}
     >
-      {icon && <Ionicons name={icon} size={sizes.icon} color={colors.white} />}
-      <Text style={styles.text}>{title}</Text>
+      <LinearGradient
+        colors={gradient}
+        start={buttonDirection.start}
+        end={buttonDirection.end}
+        style={styles.button}
+      >
+        {icon && <Ionicons name={icon} size={sizes.icon} color={colors.white} />}
+        <Text style={styles.text}>{title}</Text>
+      </LinearGradient>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
+  touch: {
+    marginLeft: spacing.small,
+  },
   button: {
     flexDirection: "row",
     justifyContent: "center",
@@ -43,7 +54,6 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.medium,
     paddingHorizontal: spacing.large,
     borderRadius: sizes.buttonRadius,
-    marginLeft: spacing.small,
   },
   text: {
     color: colors.white,

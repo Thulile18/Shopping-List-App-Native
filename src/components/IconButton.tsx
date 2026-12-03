@@ -10,15 +10,18 @@ type Props = {
   color: string;
   backgroundColor: string;
   onPress: () => void;
+  role?: "button" | "checkbox";
+  checked?: boolean;
 };
 
-function IconButton({ icon, label, color, backgroundColor, onPress }: Props) {
+function IconButton({ icon, label, color, backgroundColor, onPress, role, checked }: Props) {
   return (
     <TouchableOpacity
       style={[styles.button, { backgroundColor: backgroundColor }]}
       onPress={onPress}
-      accessibilityRole="button"
+      accessibilityRole={role || "button"}
       accessibilityLabel={label}
+      accessibilityState={{ checked: checked }}
     >
       <Ionicons name={icon} size={sizes.icon} color={color} />
     </TouchableOpacity>
