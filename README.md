@@ -40,12 +40,6 @@ npx tsc --noEmit
 See docs/SDLC.md for planning, requirements, design, testing, deployment and
 maintenance notes.
 
-## Design principles (CRAP)
-- Contrast: gradient green header, white cards on a light background, big bold numbers vs small grey labels, orange for to-buy and green for bought
-- Repetition: shared theme (colors, spacing, sizes, shadow), one AppButton and one IconButton used everywhere, all cards share the same radius and shadow
-- Alignment: same page margins everywhere, three equal stat columns, icon buttons aligned on the right of each card
-- Proximity: quantity pill sits under the item name, edit and delete icons sit together, form labels sit directly above their inputs
-
 ## User guide
 1. **Add an item:** type a name, set the quantity, press Add Item.
 2. **Mark as purchased:** tap the round checkbox next to the item.

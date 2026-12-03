@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, StyleSheet } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
-import { DEFAULT_QUANTITY } from "../constants/config";
+import { DEFAULT_QUANTITY, MIN_QUANTITY, QUANTITY_STEP } from "../constants/config";
 import AppButton from "./AppButton";
 
 type Props = {
@@ -22,34 +23,72 @@ function AddItemForm({ onAdd }: Props) {
     }
   }
 
+  function changeQuantity(amount: number) {
+    let number = Number(quantity);
+    if (isNaN(number)) {
+      number = MIN_QUANTITY;
+    }
+
+    const newNumber = number + amount;
+    if (newNumber >= MIN_QUANTITY) {
+      setQuantity(String(newNumber));
+    }
+  }
+
   return (
     <View style={styles.card}>
-      <Text style={styles.heading}>{texts.formHeading}</Text>
+      <View style={styles.headingRow}>
+        <View style={styles.headingCircle}>
+          <Ionicons name={icons.addPlain} size={sizes.headingIcon} color={colors.white} />
+        </View>
+        <Text style={styles.heading}>{texts.formHeading}</Text>
+      </View>
 
       <View style={styles.row}>
         <View style={styles.nameColumn}>
           <Text style={styles.fieldLabel}>{texts.fieldItem}</Text>
-          <TextInput
-            style={styles.input}
-            placeholder={texts.namePlaceholder}
-            placeholderTextColor={colors.muted}
-            value={name}
-            onChangeText={setName}
-            accessibilityLabel={texts.labelName}
-          />
+          <View style={styles.inputBox}>
+            <Ionicons name={icons.tag} size={sizes.smallIcon} color={colors.muted} />
+            <TextInput
+              style={styles.input}
+              placeholder={texts.namePlaceholder}
+              placeholderTextColor={colors.muted}
+              value={name}
+              onChangeText={setName}
+              accessibilityLabel={texts.labelName}
+            />
+          </View>
         </View>
 
         <View style={styles.quantityColumn}>
           <Text style={styles.fieldLabel}>{texts.fieldQuantity}</Text>
-          <TextInput
-            style={[styles.input, styles.quantityInput]}
-            placeholder={texts.quantityPlaceholder}
-            placeholderTextColor={colors.muted}
-            value={quantity}
-            onChangeText={setQuantity}
-            keyboardType="numeric"
-            accessibilityLabel={texts.labelQuantity}
-          />
+          <View style={styles.inputBox}>
+            <TextInput
+              style={[styles.input, styles.quantityInput]}
+              placeholder={texts.quantityPlaceholder}
+              placeholderTextColor={colors.muted}
+              value={quantity}
+              onChangeText={setQuantity}
+              keyboardType="numeric"
+              accessibilityLabel={texts.labelQuantity}
+            />
+            <View style={styles.stepper}>
+              <TouchableOpacity
+                onPress={() => changeQuantity(QUANTITY_STEP)}
+                accessibilityRole="button"
+                accessibilityLabel={texts.labelIncrease}
+              >
+                <Ionicons name={icons.up} size={sizes.smallIcon} color={colors.primaryDark} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => changeQuantity(-QUANTITY_STEP)}
+                accessibilityRole="button"
+                accessibilityLabel={texts.labelDecrease}
+              >
+                <Ionicons name={icons.down} size={sizes.smallIcon} color={colors.primaryDark} />
+              </TouchableOpacity>
+            </View>
+          </View>
         </View>
       </View>
 
@@ -66,17 +105,32 @@ function AddItemForm({ onAdd }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.card,
+    backgroundColor: colors.cardGlass,
     borderRadius: sizes.radius,
+    borderWidth: sizes.borderWidth,
+    borderColor: colors.white,
     padding: spacing.large,
     marginBottom: spacing.xLarge,
     ...cardShadow,
+  },
+  headingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: spacing.large,
+  },
+  headingCircle: {
+    width: sizes.headingCircle,
+    height: sizes.headingCircle,
+    borderRadius: sizes.headingCircle / 2,
+    backgroundColor: colors.primaryDark,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: spacing.medium,
   },
   heading: {
     fontSize: sizes.fontHeading,
     fontWeight: fontWeights.bold,
     color: colors.text,
-    marginBottom: spacing.large,
   },
   row: {
     flexDirection: "row",
@@ -86,7 +140,7 @@ const styles = StyleSheet.create({
     marginRight: spacing.medium,
   },
   quantityColumn: {
-    flex: 1,
+    flex: 2,
   },
   fieldLabel: {
     fontSize: sizes.fontSmall,
@@ -94,18 +148,29 @@ const styles = StyleSheet.create({
     color: colors.muted,
     marginBottom: spacing.small,
   },
-  input: {
+  inputBox: {
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: colors.inputBackground,
     borderWidth: sizes.borderWidth,
     borderColor: colors.border,
     borderRadius: sizes.buttonRadius,
+    paddingHorizontal: spacing.medium,
+  },
+  input: {
+    flex: 1,
     paddingVertical: spacing.medium,
-    paddingHorizontal: spacing.large,
+    marginLeft: spacing.small,
     fontSize: sizes.fontText,
     color: colors.text,
   },
   quantityInput: {
+    marginLeft: 0,
     textAlign: "center",
+  },
+  stepper: {
+    justifyContent: "center",
+    alignItems: "center",
   },
   addButton: {
     marginLeft: 0,
