@@ -2,17 +2,22 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights } from "../constants/theme";
-import { texts } from "../constants/texts";
-import { icons } from "../constants/icons";
+import { IconName } from "../types/icon";
 
-function EmptyState() {
+type Props = {
+  icon: IconName;
+  title: string;
+  hint: string;
+};
+
+function EmptyState({ icon, title, hint }: Props) {
   return (
     <View style={styles.box}>
       <View style={styles.circle}>
-        <Ionicons name={icons.emptyCart} size={sizes.emptyIcon} color={colors.primary} />
+        <Ionicons name={icon} size={sizes.emptyIcon} color={colors.primary} />
       </View>
-      <Text style={styles.title}>{texts.emptyList}</Text>
-      <Text style={styles.hint}>{texts.emptyHint}</Text>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.hint}>{hint}</Text>
     </View>
   );
 }
