@@ -4,10 +4,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors, sizes, spacing, fontWeights, cardShadow } from "../constants/theme";
 import { texts } from "../constants/texts";
 import { icons } from "../constants/icons";
-import { Item } from "../types/item";
+import { Item } from "../types/items";
 import { getItemIcon } from "../utils/itemIcon";
 import AppButton from "./AppButton";
 import IconButton from "./IconButton";
+import { IconName } from "../types/icon";
 
 type Props = {
   item: Item;
@@ -68,7 +69,7 @@ function ShoppingItem({ item, onToggle, onSave, onDelete }: Props) {
   }
 
   // Colors and icon for the tick button change when the item is bought
-  let tickIcon = icons.done;
+  let tickIcon: IconName = icons.done;
   let tickColor = colors.primary;
   let tickBackground = colors.primaryLight;
   if (item.purchased) {
