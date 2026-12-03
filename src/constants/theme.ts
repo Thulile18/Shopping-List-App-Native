@@ -22,6 +22,7 @@ export const colors = {
 };
 
 export const spacing = {
+  tiny: 2,
   small: 8,
   medium: 12,
   large: 16,
