@@ -12,6 +12,7 @@ for state management and AsyncStorage to save the list between sessions.
 - List is saved and reloaded when the app reopens
 - Accessibility labels for screen readers
 - Written in TypeScript (.ts and .tsx files)
+- Search your items by name
 
 ## Setup (for developers)
 1. Install Node.js and the Expo Go app on your phone
@@ -47,3 +48,4 @@ maintenance notes.
 4. **Delete an item:** tap the bin icon.
 5. **Track progress:** the card at the top shows how many items you have bought.
 6. Your list is saved automatically, so it will be there next time you open the app.
+7. **Search:** type in the search box above your items to show only matching items. Tap the X to clear it.

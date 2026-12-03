@@ -19,4 +19,6 @@ export const icons = {
   down: "chevron-down",
   emptyCart: "cart-outline",
   defaultItem: "basket-outline",
+  search: "search-outline",
+  clear: "close-circle",
 } as const;

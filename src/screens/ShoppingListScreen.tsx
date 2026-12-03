@@ -13,6 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { addItem, editItem, deleteItem, toggleItem, setItems } from "../redux/actions";
 import { validateItem } from "../utils/validate";
+import { filterItems } from "../utils/search";
 import { saveShoppingList, loadShoppingList } from "../utils/storage";
 import { colors, sizes, spacing, fontWeights, headerGradient } from "../constants/theme";
 import { texts } from "../constants/texts";
@@ -21,6 +22,7 @@ import { MESSAGE_DURATION } from "../constants/config";
 import { Item, ShoppingState, MessageType } from "../types/items";
 
 import AddItemForm from "../components/AddItemForm";
+import SearchBar from "../components/SearchBar";
 import ShoppingItem from "../components/ShoppingItem";
 import StatsCard from "../components/StatsCard";
 import EmptyState from "../components/EmptyState";
@@ -37,9 +39,22 @@ function ShoppingListScreen() {
 
   const [isLoaded, setIsLoaded] = useState(false);
   const [message, setMessage] = useState<MessageState>({ text: "", type: "success" });
+  const [searchText, setSearchText] = useState("");
 
+  // The stats use the whole list, the list on screen uses the search
   const totalCount = items.length;
   const boughtCount = items.filter((item: Item) => item.purchased).length;
+  const visibleItems = filterItems(items, searchText);
+
+  // Pick the message to show when there is nothing to display
+  let emptyView = (
+    <EmptyState icon={icons.emptyCart} title={texts.emptyList} hint={texts.emptyHint} />
+  );
+  if (items.length > 0) {
+    emptyView = (
+      <EmptyState icon={icons.search} title={texts.noResultsTitle} hint={texts.noResultsHint} />
+    );
+  }
 
   // Load saved list when the app opens
   useEffect(() => {
@@ -151,7 +166,7 @@ function ShoppingListScreen() {
       <Message text={message.text} type={message.type} />
 
       <FlatList
-        data={items}
+        data={visibleItems}
         keyExtractor={(item: Item) => item.id}
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
@@ -162,9 +177,10 @@ function ShoppingListScreen() {
               <Ionicons name={icons.list} size={sizes.icon} color={colors.text} />
               <Text style={styles.listHeading}>{texts.listHeading}</Text>
               <View style={styles.countBadge}>
-                <Text style={styles.countText}>{totalCount}</Text>
+                <Text style={styles.countText}>{visibleItems.length}</Text>
               </View>
             </View>
+            <SearchBar value={searchText} onChangeText={setSearchText} />
           </View>
         }
         renderItem={({ item }) => (
@@ -175,7 +191,7 @@ function ShoppingListScreen() {
             onDelete={handleDelete}
           />
         )}
-        ListEmptyComponent={<EmptyState />}
+        ListEmptyComponent={emptyView}
       />
     </KeyboardAvoidingView>
   );

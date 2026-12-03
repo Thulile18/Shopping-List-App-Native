@@ -15,6 +15,7 @@ User stories:
 - As a shopper, I see an error if I enter bad data.
 - As a shopper, my list is still there when I reopen the app.
 - As a shopper using a screen reader, every control has a label.
+- As a shopper, I can search my list by typing part of an item name.
 
 ## 3. Design
 - Layout: header (title and progress), message area, add form card, list of item cards.
@@ -37,6 +38,10 @@ Manual checklist:
 - [X] Delete an item
 - [X] Close and reopen: the list is still there
 - [X] Messages disappear after a few seconds
+- [X] Search finds items by part of the name
+- [X] Search ignores capital letters
+- [X] Clear button resets the search
+- [X] Searching for something that doesn't exist shows "No items found"
 
 ## 6. Deployment
 - Preview: Expo Go on a phone.

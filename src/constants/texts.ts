@@ -14,6 +14,7 @@ export const texts = {
   namePlaceholder: "e.g. Milk",
   quantityPlaceholder: "1",
   quantityPrefix: "x",
+  searchPlaceholder: "Search your items",
 
   addButton: "Add Item",
   saveButton: "Save",
@@ -21,6 +22,8 @@ export const texts = {
 
   emptyList: "Your shopping list is empty",
   emptyHint: "Add your first item above.",
+  noResultsTitle: "No items found",
+  noResultsHint: "Try a different word.",
 
   messageAdded: "Item added.",
   messageEdited: "Item updated.",
@@ -39,4 +42,6 @@ export const texts = {
   labelCheckbox: "Mark as purchased",
   labelIncrease: "Increase quantity",
   labelDecrease: "Decrease quantity",
+  labelSearch: "Search items",
+  labelClearSearch: "Clear search",
 };
