@@ -22,7 +22,34 @@ for state management and AsyncStorage to save the list between sessions.
 5. Scan the QR code (iPhone: use the Camera app, Android: use Expo Go)
 
 ## Run the tests
+
+```bash
 npm test
+```
+
+Expected result:
+
+```
+> shoppinglistapp@1.0.0 test
+> jest
+
+ PASS  __tests__/search.test.ts
+ PASS  __tests__/actions.test.ts
+ PASS  __tests__/store.test.ts
+ PASS  __tests__/reducer.test.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       18 passed, 18 total
+Snapshots:   0 total
+Time:        2.306 s
+Ran all test suites.
+```
+
+What each test file checks:
+- `actions.test.ts`: the action creators for adding, editing, deleting, ticking and loading items
+- `reducer.test.ts`: how the reducer changes the state for each action
+- `store.test.ts`: integration test with the actions, reducer and store working together
+- `search.test.ts`: the search filter (partial names, capital letters, extra spaces, no results)
 
 ## Check the types
 npx tsc --noEmit
