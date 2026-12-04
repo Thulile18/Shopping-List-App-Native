@@ -9,6 +9,8 @@ for state management and AsyncStorage to save the list between sessions.
 <img src="https://socialify.git.ci/Thulile18/Shopping-List-App-Native/image?language=1&owner=1&name=1&stargazers=1&theme=Light" alt="Shopping-List-App-Native" width="640" height="320" />
 
 
+
+
 ## Features
 - Add, edit and delete items (name and quantity)
 - Tick items as purchased
